@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tải UET Lab V3.1</title>
+    <link rel="icon" href="./mark.svg" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(#cdd9e6 0.8px, transparent 1px) 0 0 / 17px 17px,
+          #eff4f9;
+        color: #18314d;
+        font:
+          16px/1.55 system-ui,
+          sans-serif;
+      }
+      main {
+        width: min(550px, 94%);
+        margin: 10vh auto;
+        padding: clamp(24px, 6vw, 44px);
+        background: white;
+        border: 1px solid #cfdeec;
+        box-shadow: 0 14px 38px #0f34570e;
+        border-radius: 22px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 21px;
+        letter-spacing: -0.6px;
+        font-weight: 850;
+      }
+      header span {
+        color: #1759e8;
+      }
+      b {
+        margin-left: auto;
+        border-radius: 6px;
+        background: #eaf2ff;
+        padding: 4px 10px;
+        font-size: 13px;
+        color: #1c5ecd;
+        letter-spacing: 0;
+      }
+      h1 {
+        font-size: clamp(24px, 5vw, 32px);
+        letter-spacing: -0.75px;
+        margin: 28px 0 10px;
+        line-height: 1.25;
+      }
+      p {
+        margin: 10px 0 21px;
+      }
+      a,
+      button {
+        font: 600 15px system-ui;
+        cursor: pointer;
+        padding: 14px;
+        border-radius: 10px;
+        border: 1px solid #cfdeec;
+        text-decoration: none;
+        width: 100%;
+        text-align: center;
+        display: block;
+        margin: 10px 0;
+        color: #1552b6;
+      }
+      button {
+        background: #145fe4;
+        color: white;
+        border-color: #145fe4;
+      }
+      button:disabled {
+        opacity: 0.7;
+        cursor: progress;
+      }
+      a:hover {
+        background: #edf4ff;
+      }
+      button:hover {
+        background: #0d50c5;
+      }
+      small,
+      output {
+        font-size: 14px;
+        display: block;
+        color: #546e88;
+        margin: 18px 0 0;
+      }
+      progress {
+        width: 100%;
+        accent-color: #145fe4;
+        height: 10px;
+      }
+      footer {
+        border-top: 1px solid #e2eaf2;
+        padding-top: 17px;
+        margin-top: 24px;
+        font-size: 12px;
+        color: #546b80;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="mark.svg" width="39" alt="" />
+        <div>UET <span>LAB</span></div>
+        <b>V3.1</b>
+      </header>
+      <h1>Phòng thực hành điện tử</h1>
+      <p>
+        Thực hành 5 buổi điện tử số và 5 buổi điện tử tương tự. Tự đấu dây, đo tín hiệu và xuất báo cáo
+        trên máy tính.
+      </p>
+      <button id="save">Tải ứng dụng HTML · khoảng 60 MB</button>
+      <a href="./">Mở phòng thực hành trực tuyến</a>
+      <output aria-live="polite"></output><progress hidden></progress>
+      <small
+        >Tệp HTML đã có sẵn giáo trình và bộ mô phỏng. Mở tệp đã tải bằng Chrome hoặc Edge trên máy tính.
+        Nếu trình duyệt chặn tệp cục bộ, hãy dùng bản trực tuyến.</small
+      >
+      <footer>
+        UET Lab do Trần Quyết phát triển cho mục đích học tập. Quyền sở hữu tài liệu PDF và hình minh họa
+        thuộc các tác giả và đơn vị phát hành gốc.
+      </footer>
+    </main>
+    <script>window.uetLabFiles={}</script><script src="./lab-1.js"></script><script src="./lab-2.js"></script><script src="./lab-3.js"></script><script src="./lab-4.js"></script><script>if(Object.keys(window.uetLabFiles).length!==124){document.getElementById("root").textContent="Thiếu dữ liệu. Hãy kiểm tra đủ bốn tệp lab-1.js đến lab-4.js rồi tải lại trang."}</script><script>
+document.querySelector('button').onclick=async()=>{
+const o=document.querySelector("output")
+try{
+if(Object.keys(window.uetLabFiles).length!==124)throw Error()
+const page=await(await fetch('./index.html')).text()
+const text=page.slice(0,page.indexOf('<script>window.uetLabFiles=')).replace('<meta name="uet-download" content="tai-ve.html">','')+'<script>window.uetLabFiles='+JSON.stringify(window.uetLabFiles)+page.slice(page.indexOf('</scr'+'ipt><script type="module">'))
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/html'}));a.download='UET-LAB-V3.html';a.click();o.textContent='Đã tạo tệp HTML.';setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}catch{o.textContent='Không tải đủ dữ liệu. Hãy thử lại.'}}
+</script></body></html>
